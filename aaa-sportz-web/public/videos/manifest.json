@@ -1,0 +1,92 @@
+{
+  "bai-24": {
+    "id": "bai-24",
+    "duration": 209,
+    "aspect": 1.7741
+  },
+  "bai-snippet-25": {
+    "id": "bai-snippet-25",
+    "duration": 44,
+    "aspect": 1.7741
+  },
+  "basketball-24": {
+    "id": "basketball-24",
+    "duration": 68,
+    "aspect": 1.7778
+  },
+  "bhaichung-10-25": {
+    "id": "bhaichung-10-25",
+    "duration": 161,
+    "aspect": 1.7778
+  },
+  "delhi-marathon-24": {
+    "id": "delhi-marathon-24",
+    "duration": 94,
+    "aspect": 1.7778
+  },
+  "hockey-24": {
+    "id": "hockey-24",
+    "duration": 131,
+    "aspect": 1.7778
+  },
+  "india-open-24": {
+    "id": "india-open-24",
+    "duration": 209,
+    "aspect": 1.7778
+  },
+  "india-open-25": {
+    "id": "india-open-25",
+    "duration": 99,
+    "aspect": 1.7778
+  },
+  "india-open-26": {
+    "id": "india-open-26",
+    "duration": 94,
+    "aspect": 1.7778
+  },
+  "mumbai-marathon-26": {
+    "id": "mumbai-marathon-26",
+    "duration": 97,
+    "aspect": 1.7778
+  },
+  "perno-vizag-24": {
+    "id": "perno-vizag-24",
+    "duration": 9,
+    "aspect": 1.7667
+  },
+  "pfc-bts-24": {
+    "id": "pfc-bts-24",
+    "duration": 78,
+    "aspect": 1.7778
+  },
+  "pfc-isl-24": {
+    "id": "pfc-isl-24",
+    "duration": 78,
+    "aspect": 1.7778
+  },
+  "pgti-golf-25": {
+    "id": "pgti-golf-25",
+    "duration": 127,
+    "aspect": 1.7778
+  },
+  "pilibhit-24": {
+    "id": "pilibhit-24",
+    "duration": 630,
+    "aspect": 1.7778
+  },
+  "profile": {
+    "id": "profile",
+    "duration": 178,
+    "aspect": 1.7667
+  },
+  "sepaktakraw-25": {
+    "id": "sepaktakraw-25",
+    "duration": 103,
+    "aspect": 1.7778
+  },
+  "showreel": {
+    "id": "showreel",
+    "duration": 203,
+    "aspect": 1.7778
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+data/
+# raw master footage is huge; encoded clips live in public/videos
+assets/images/*.mp4
