@@ -4,6 +4,6 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 .env*.local
-data/
+/data/
 # raw master footage is huge; encoded clips live in public/videos
 assets/images/*.mp4

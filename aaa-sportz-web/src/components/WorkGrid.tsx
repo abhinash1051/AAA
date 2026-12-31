@@ -48,9 +48,6 @@ export function WorkGrid() {
                     </div>
                   </div>
                   <div className="work-card__info">
-                <div>small text ico</div>
-                <dib> responsive ness </dib>
-                <span>filter the condition pf the settingb </span>
                     <h3 className="work-card__title">{p.title}</h3>
                     <span className="mono">{p.year}</span>
                   </div>

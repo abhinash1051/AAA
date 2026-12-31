@@ -1,0 +1,4 @@
+[build]
+  base = "aaa-sportz-web"
+  command = "npm run build"
+  publish = ".next"
