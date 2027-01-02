@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { useLightbox } from "./Lightbox";
 import { LoopVideo } from "./LoopVideo";
 import { HERO_VIDEOS, VIDEOS } from "@/data/site";
+import { SMALL_SCREEN, keepPlaying } from "@/lib/autoplay";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -14,6 +15,9 @@ type Cell = { pts: Pt[]; filler: boolean };
 /* ------------------------------------------------------------------ */
 /* Cell generators (pixel space, so shapes stay regular at any size)   */
 /* ------------------------------------------------------------------ */
+
+/** Clips that play per mosaic on a phone; the remaining cells show their poster. */
+const PHONE_CLIPS = 3;
 
 /** Honeycomb of flat-top hexagons covering a w × h panel (mirrored: flipped left-right). */
 function hexCells(w: number, h: number, mirror = false): Cell[] {
@@ -77,12 +81,12 @@ function Mosaic({
 
   const cells = size ? hexCells(size.w, size.h, kind === "right") : [];
   let v = 0;
-  const assigned = cells.map((c) => (c.filler ? null : ids[v++ % ids.length]));
+  const assigned = cells.map((c) => (c.filler ? null : { id: ids[v % ids.length], nth: v++ }));
 
   return (
     <div ref={box} className={`shero__mosaic shero__mosaic--${kind}`}>
       {cells.map((c, i) => {
-        const id = assigned[i];
+        const id = assigned[i]?.id;
         const clip = `polygon(${c.pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(",")})`;
         return (
           <motion.div
@@ -98,7 +102,14 @@ function Mosaic({
             role={id ? "button" : undefined}
             aria-label={id ? `Play ${VIDEOS[id].title}` : undefined}
           >
-            {id && <LoopVideo src={VIDEOS[id].loop} poster={VIDEOS[id].poster} />}
+            {id && (
+              <LoopVideo
+                src={VIDEOS[id].loop}
+                srcSmall={VIDEOS[id].loopSmall}
+                poster={VIDEOS[id].poster}
+                stillOnSmall={assigned[i]!.nth >= PHONE_CLIPS}
+              />
+            )}
           </motion.div>
         );
       })}
@@ -117,15 +128,26 @@ function Mosaic({
 }
 
 /* ------------------------------------------------------------------ */
-/* Headline that fills the space under the video                       */
+/* Headline that fills the space under the video: two lines beside the  */
+/* mosaics, three when the hero is stacked. The last line is gold.      */
 /* Each line is scaled to the full width; if that is too tall for the  */
 /* space, every line shrinks by the same factor.                       */
 /* ------------------------------------------------------------------ */
 const STACKED = "(max-width: 900px), (max-aspect-ratio: 9/10)";
 const LINE_HEIGHT = 0.9;
 
-function FitTitle({ lines, accent }: { lines: string[]; accent: number }) {
+function FitTitle({ wide, stacked }: { wide: string[]; stacked: string[] }) {
   const ref = useRef<HTMLHeadingElement>(null);
+  const [isStacked, setIsStacked] = useState(true);
+  const lines = isStacked ? stacked : wide;
+
+  useLayoutEffect(() => {
+    const mq = window.matchMedia(STACKED);
+    const update = () => setIsStacked(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useLayoutEffect(() => {
     const el = ref.current;
@@ -138,7 +160,7 @@ function FitTitle({ lines, accent }: { lines: string[]; accent: number }) {
       const sizes = spans.map((sp) => (100 * W) / Math.max(1, sp.offsetWidth));
       const total = sizes.reduce((sum, f) => sum + f * LINE_HEIGHT, 0);
       // only limit by height when the area has a fixed height (side-by-side layout)
-      const H = window.matchMedia(STACKED).matches ? Infinity : area.clientHeight;
+      const H = isStacked ? Infinity : area.clientHeight;
       const k = total > H ? H / total : 1;
       spans.forEach((sp, i) => (sp.style.fontSize = `${(sizes[i] * k).toFixed(2)}px`));
     };
@@ -147,12 +169,12 @@ function FitTitle({ lines, accent }: { lines: string[]; accent: number }) {
     ro.observe(area);
     document.fonts?.ready.then(fit);
     return () => ro.disconnect();
-  }, []);
+  }, [isStacked]);
 
   return (
     <h1 ref={ref} className="display shero__title" aria-label={lines.join(" ")}>
       {lines.map((l, i) => (
-        <span key={l} data-line aria-hidden="true" className={i === accent ? "red" : undefined}>
+        <span key={l} data-line aria-hidden="true" className={i === lines.length - 1 ? "red" : undefined}>
           {l}
         </span>
       ))}
@@ -200,6 +222,25 @@ export function Hero() {
     setSound(next);
   };
 
+  // Keep the silent showreel running while it is on screen, and rest it otherwise
+  // so it does not compete with the clips further down the page.
+  useEffect(() => {
+    const v = main.current;
+    if (!v || sound) return;
+    let stop: (() => void) | undefined;
+    const io = new IntersectionObserver(([e]) => {
+      stop?.();
+      stop = undefined;
+      if (e.isIntersecting) stop = keepPlaying(v);
+      else v.pause();
+    });
+    io.observe(v);
+    return () => {
+      io.disconnect();
+      stop?.();
+    };
+  }, [sound]);
+
   // "Play" cursor that follows the pointer while a mosaic tile is hovered
   useEffect(() => {
     const move = (e: PointerEvent) => {
@@ -227,7 +268,12 @@ export function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.1, duration: 1.2, ease }}
         >
-          <video ref={main} src={center.loop} poster={center.poster} muted loop playsInline autoPlay preload="auto" />
+          <div className="shero__hex">
+            <video ref={main} poster={center.poster} muted loop playsInline autoPlay preload="auto">
+              <source src={center.loopSmall} type="video/mp4" media={SMALL_SCREEN} />
+              <source src={center.loop} type="video/mp4" />
+            </video>
+          </div>
           <button
             type="button"
             className={`shero__mute${sound ? " is-on" : ""}`}
@@ -245,7 +291,10 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7, duration: 1, ease }}
         >
-          <FitTitle lines={["We create the energy", "behind every", "sporting moment."]} accent={2} />
+          <FitTitle
+            wide={["The team behind India’s", "biggest sporting moments"]}
+            stacked={["The team behind", "India’s biggest", "sporting moments"]}
+          />
         </motion.div>
       </div>
 

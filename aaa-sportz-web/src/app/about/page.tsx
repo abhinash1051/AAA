@@ -87,7 +87,7 @@ export default function AboutPage() {
 
       <section className="section section--alt section--line">
         <div className="container split">
-          <div style={{ position: "sticky", top: 120 }}>
+          <div className="split__sticky">
             <span className="eyebrow">Our experience</span>
             <SplitText className="display d1" text="Seventeen seasons of firsts." />
             <Reveal delay={0.2}>

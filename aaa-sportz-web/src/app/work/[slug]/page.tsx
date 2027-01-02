@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: Params) {
   return (
     <>
       <section className="phero">
-        <div className="phero__media"><LoopVideo src={v.loop} poster={v.poster} /></div>
+        <div className="phero__media"><LoopVideo src={v.loop} srcSmall={v.loopSmall} poster={v.poster} /></div>
         <div className="container">
           <div className="crumbs"><Link href="/">Home</Link><span>/</span><Link href="/work">Work</Link><span>/</span><span>{p.sport}</span></div>
           <span className="eyebrow">{p.sport} · {p.year}</span>

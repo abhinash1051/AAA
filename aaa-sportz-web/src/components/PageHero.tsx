@@ -8,7 +8,7 @@ export function PageHero({ crumb, eyebrow, title, lead, videoId, short }: { crum
   return (
     <section className={`phero${short ? " phero--short" : ""}`}>
       <div className="phero__media">
-        <LoopVideo src={v.loop} poster={v.poster} />
+        <LoopVideo src={v.loop} srcSmall={v.loopSmall} poster={v.poster} />
       </div>
       <div className="container">
         <div className="crumbs">

@@ -41,7 +41,7 @@ export function WorkGrid() {
                     <div className="vtile__media">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={v.poster} alt="" loading="lazy" />
-                      <LoopVideo src={v.loop} hoverOnly hovered={hover === p.slug} className={hover === p.slug ? "on" : ""} />
+                      <LoopVideo src={v.loop} srcSmall={v.loopSmall} hoverOnly hovered={hover === p.slug} />
                     </div>
                     <div className="vtile__body">
                       <span className="pill pill--red" style={{ justifySelf: "start" }}>{p.sport}</span>

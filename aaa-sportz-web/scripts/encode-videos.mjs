@@ -3,12 +3,14 @@
  *
  * For every entry in src/data/video-sources.json it writes to public/videos/<id>/:
  *   loop.mp4   - short, silent, muted-autoplay loop (used by the 3D hero + cards)
+ *   loop-sm.mp4 - lighter copy of the loop for phones
  *   full.mp4   - longer 720p cut with audio (used by the lightbox player)
  *   poster.jpg - still frame used before the video loads
  * and finally public/videos/manifest.json with durations + aspect ratios.
  *
  * Usage:  npm run videos            (skips clips that already exist)
  *         npm run videos:force      (re-encodes everything)
+ *         npm run videos:small      (only the phone loops, made from the existing loop.mp4 files)
  */
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
@@ -112,7 +114,27 @@ async function encode(src) {
   };
 }
 
+async function encodeSmall(id) {
+  const loop = path.join(OUT_DIR, id, "loop.mp4");
+  const small = path.join(OUT_DIR, id, "loop-sm.mp4");
+  if (!existsSync(loop) || (existsSync(small) && !FORCE)) return;
+  const isReel = id === "showreel" || id === "profile";
+  await run([
+    "-y", "-i", loop, "-vf", `${scale(isReel ? 854 : 640)},fps=25`,
+    "-c:v", "libx264", "-preset", "slow", "-crf", "29", "-profile:v", "main", "-pix_fmt", "yuv420p",
+    "-g", "50", "-an", "-movflags", "+faststart", small,
+  ]);
+  console.log(`✓ ${id.padEnd(20)} loop-sm ${(statSync(small).size / 1048576).toFixed(2)}MB`);
+}
+
 async function main() {
+  if (process.argv.includes("--small-only")) {
+    const ids = sources.map((s) => s.id);
+    await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+      while (ids.length) await encodeSmall(ids.shift());
+    }));
+    return;
+  }
   mkdirSync(OUT_DIR, { recursive: true });
   console.log(`Encoding ${sources.length} videos with ${ffmpegPath}`);
   const results = [];
@@ -123,6 +145,7 @@ async function main() {
         const s = queue.shift();
         try {
           const r = await encode(s);
+          await encodeSmall(s.id);
           if (r) results.push(r);
         } catch (e) {
           console.error(`✗ ${s.id}: ${e.message}`);

@@ -57,11 +57,11 @@ export default function HomePage() {
             <Link className="link" href="/work">All projects →</Link>
           </div>
           <div className="bento">
-            <Reveal className="b-a"><VideoTile id="mumbai-marathon-26" autoplay label="Marathon" /></Reveal>
-            <Reveal className="b-b" delay={0.08} style={{ display: "grid" }}><VideoTile id="india-open-26" className="shape-arch" autoplay /></Reveal>
-            <Reveal className="b-c" delay={0.1}><VideoTile id="basketball-24" className="shape-circle" showText={false} /></Reveal>
-            <Reveal className="b-d" delay={0.16}><VideoTile id="pgti-golf-25" /></Reveal>
-            <Reveal className="b-e" delay={0.22}><VideoTile id="hockey-24" className="shape-hex" showText={false} /></Reveal>
+            <Reveal className="b-a"><VideoTile id="mumbai-marathon-26" className="shape-hex" autoplay /></Reveal>
+            <Reveal className="b-b" delay={0.08}><VideoTile id="india-open-26" className="shape-hex" autoplay /></Reveal>
+            <Reveal className="b-c" delay={0.1}><VideoTile id="basketball-24" className="shape-hex" autoplay /></Reveal>
+            <Reveal className="b-d" delay={0.16}><VideoTile id="pgti-golf-25" className="shape-hex" autoplay /></Reveal>
+            <Reveal className="b-e" delay={0.22}><VideoTile id="hockey-24" className="shape-hex" autoplay /></Reveal>
           </div>
         </div>
       </section>
@@ -97,7 +97,7 @@ export default function HomePage() {
       {/* ---------- why ---------- */}
       <section className="section">
         <div className="container split">
-          <div style={{ position: "sticky", top: 120 }}>
+          <div className="split__sticky">
             <span className="eyebrow">Why AAA Sportz</span>
             <SplitText className="display d1" text="Every event, delivered right." />
             <Reveal delay={0.2}>

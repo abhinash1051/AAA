@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "tsc --noEmit",
     "videos": "node scripts/encode-videos.mjs",
-    "videos:force": "node scripts/encode-videos.mjs --force"
+    "videos:force": "node scripts/encode-videos.mjs --force",
+    "videos:small": "node scripts/encode-videos.mjs --small-only"
   },
   "dependencies": {
     "@react-three/fiber": "^9.1.2",

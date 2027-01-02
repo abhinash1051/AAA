@@ -17,7 +17,7 @@ export default function ServicesPage() {
             <Reveal key={s.slug}>
               <article className="svc-card" id={s.slug}>
                 <div className="svc-card__media">
-                  <LoopVideo src={VIDEOS[s.video].loop} poster={VIDEOS[s.video].poster} />
+                  <LoopVideo src={VIDEOS[s.video].loop} srcSmall={VIDEOS[s.video].loopSmall} poster={VIDEOS[s.video].poster} />
                 </div>
                 <div className="svc-card__body">
                   <div>

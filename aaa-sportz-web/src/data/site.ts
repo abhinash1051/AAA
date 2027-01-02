@@ -6,7 +6,7 @@ import videoSources from "./video-sources.json";
 export const COMPANY = {
   name: "AAA Sportz",
   legal: "AAA Creative Solutions Pvt. Ltd.",
-  tagline: "We create the energy behind every sporting moment.",
+  tagline: "The team behind India’s biggest sporting moments.",
   since: 2009,
   phone: "+91 9953 250 306",
   phoneHref: "tel:+919953250306",
@@ -46,6 +46,8 @@ export interface Video {
   sport: string;
   year: string;
   loop: string;
+  /** lighter encode of the loop for phones */
+  loopSmall: string;
   full: string;
   poster: string;
 }
@@ -59,6 +61,7 @@ export const VIDEOS: Record<string, Video> = Object.fromEntries(
       sport: v.sport,
       year: v.year,
       loop: `/videos/${v.id}/loop.mp4`,
+      loopSmall: `/videos/${v.id}/loop-sm.mp4`,
       full: `/videos/${v.id}/full.mp4`,
       poster: `/videos/${v.id}/poster.jpg`,
     },

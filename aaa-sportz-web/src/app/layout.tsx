@@ -14,7 +14,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variab
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: {
-    default: "AAA Sportz — We create the energy behind every sporting moment",
+    default: "AAA Sportz — The team behind India’s biggest sporting moments",
     template: "%s · AAA Sportz",
   },
   description:

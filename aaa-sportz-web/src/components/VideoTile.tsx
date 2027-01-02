@@ -26,12 +26,11 @@ export function VideoTile({ id, className = "", title, label, autoplay, showText
   const v = getVideo(id);
   const { open } = useLightbox();
   const [hover, setHover] = useState(false);
-  const [playing, setPlaying] = useState(false);
 
   return (
     <button
       type="button"
-      className={`vtile ${playing ? "is-playing" : ""} ${className}`}
+      className={`vtile ${className}`}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onFocus={() => setHover(true)}
@@ -42,7 +41,7 @@ export function VideoTile({ id, className = "", title, label, autoplay, showText
       <div className="vtile__media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={v.poster} alt="" loading="lazy" decoding="async" />
-        <LoopVideo src={v.loop} hoverOnly={!autoplay} hovered={hover} onPlaying={setPlaying} />
+        <LoopVideo src={v.loop} srcSmall={v.loopSmall} hoverOnly={!autoplay} hovered={hover} />
       </div>
       <span className="vtile__play"><PlayIcon /></span>
       {showText && (

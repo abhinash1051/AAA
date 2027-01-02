@@ -7,7 +7,7 @@ export function CtaBand({ title = "Have a sporting property to build?", videoId 
   const v = video(videoId);
   return (
     <section className="cta">
-      <div className="cta__video"><LoopVideo src={v.loop} poster={v.poster} /></div>
+      <div className="cta__video"><LoopVideo src={v.loop} srcSmall={v.loopSmall} poster={v.poster} /></div>
       <div className="container">
         <span className="eyebrow">Start a project</span>
         <SplitText className="display d1" text={title} />
