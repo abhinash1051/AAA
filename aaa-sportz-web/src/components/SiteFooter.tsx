@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { COMPANY, NAV, SERVICES } from "@/data/site";
+import { SocialIcon } from "./SocialIcon";
 
 export function SiteFooter() {
   return (
@@ -15,8 +16,8 @@ export function SiteFooter() {
             </p>
             <div className="btn-row" style={{ marginTop: 26 }}>
               {COMPANY.socials.map((s) => (
-                <a key={s.label} className="pill" href={s.href} aria-label={s.label}>
-                  {s.label}
+                <a key={s.label} className="social" href={s.href} aria-label={s.label}>
+                  <SocialIcon name={s.label} />
                 </a>
               ))}
             </div>

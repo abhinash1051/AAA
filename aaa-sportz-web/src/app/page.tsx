@@ -116,8 +116,8 @@ export default function HomePage() {
         <div className="container" style={{ marginBottom: 30 }}>
           <span className="eyebrow">Clients & partners</span>
         </div>
-        <Marquee items={CLIENTS} light duration={60} />
-        <Marquee items={[...CLIENTS].reverse()} reverse duration={70} />
+        <Marquee items={CLIENTS} duration={60} />
+        <Marquee items={[...CLIENTS].reverse()} reverse duration={60} />
       </section>
 
       {/* ---------- journey ---------- */}
@@ -132,7 +132,7 @@ export default function HomePage() {
           </div>
           <Reveal>
             <div className="rail">
-              {JOURNEY.map((j) => (
+              {[...JOURNEY].reverse().map((j) => (
                 <div key={j.year} className="rail__item">
                   <div className="rail__y">{j.year}</div>
                   <div className="rail__t">{j.title}</div>
