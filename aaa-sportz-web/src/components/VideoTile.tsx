@@ -22,6 +22,13 @@ const PlayIcon = () => (
   </svg>
 );
 
+/** "Hockey · India vs Germany" → "Hockey -" with the rest on the next line */
+function TileTitle({ text }: { text: string }) {
+  const [head, ...rest] = text.split(" · ");
+  if (!rest.length) return <>{text}</>;
+  return <>{head} -<br />{rest.join(" · ")}</>;
+}
+
 export function VideoTile({ id, className = "", title, label, autoplay, showText = true }: Props) {
   const v = getVideo(id);
   const { open } = useLightbox();
@@ -48,9 +55,9 @@ export function VideoTile({ id, className = "", title, label, autoplay, showText
         <div className="vtile__body">
           <div className="vtile__meta">
             <span className="mono" style={{ color: "var(--red)" }}>{label ?? v.sport}</span>
-            <span className="mono">{v.year}</span>
+            <span className="mono vtile__year">{v.year}</span>
           </div>
-          <div className="vtile__title">{title ?? v.title}</div>
+          <div className="vtile__title"><TileTitle text={title ?? v.title} /></div>
         </div>
       )}
     </button>
